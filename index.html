@@ -4,7 +4,7 @@
 <head>
     <meta charset=utf-8>
     <meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-    <title>pucca</title>
+    <title>Una órbita para ti ✨</title>
     <style>
         body,
         html {
@@ -122,15 +122,44 @@
 </head>
 
 <body>
-    <canvas id=c></canvas>
-    <div class=player>
-        <span class="sound-hint" id="sound-hint" aria-live="polite">sonara y haras el oso 🐻 XD</span>
+    <canvas id="c" aria-hidden="true"></canvas>
+    <main class="experience" id="experience" aria-live="polite">
+      <section class="countdown-panel" id="countdown-panel">
+        <p class="eyebrow">✦ Señorita Pecas ✦</p>
+        <h1>Se acerca tu día, mi amor</h1>
+        <p class="curiosity">Cada día descubrirás un pedacito de lo mucho que te quiero.</p>
+        <div class="countdown" aria-label="Cuenta regresiva">
+          <div><strong id="days">--</strong><span>días</span></div>
+          <div><strong id="hours">--</strong><span>horas</span></div>
+          <div><strong id="minutes">--</strong><span>minutos</span></div>
+          <div><strong id="seconds">--</strong><span>segundos</span></div>
+        </div>
+        <p class="chapter-label" id="chapter-label"></p>
+        <article class="chapter" id="chapter" aria-live="polite"></article>
+        <p class="locked-note">Te amo muchooooooooo 💝</p>
+      </section>
+      <section class="birthday-panel" id="birthday-panel" hidden>
+        <p class="eyebrow">✦ Hoy el universo celebra que existes mi niña preciosa ✦</p>
+        <h1 id="birthday-title">¡Feliz cumpleaños, niña preciosa!</h1>
+        <p class="birthday-subtitle">🌙 Mi persona favorita merece un universo entero. 🌙</p>
+        <button class="gift-button" id="gift-button" type="button">✨ Presionar ✨</button>
+        <div class="letter" id="letter" hidden>
+          <h2>Para ti, mi amor 💌</h2>
+          <p class="letter-copy">❤️❤️ Que hoy sea un bonito dia para ti mi vida, hoy naciste corazon y justo en la hora de los diablitos 😈❤️ un año mas
+            y mas grande mi vida, te amo muchoooooo niña preciosa ❤️❤️ gracias por ser como eres señorita pecas ❤️❤️</p>
+          <div class="photo-gallery" id="photo-gallery" aria-label="Nuestros recuerdos"></div>
+          <p class="music-status" id="music-status" aria-live="polite">Al abrir tu carta, el universo va a celebrar contigo ✨</p>
+        </div>
+      </section>
+    </main>
+    <div class="player" id="player">
+        <span class="sound-hint" id="sound-hint" aria-live="polite">🎵</span>
         <div class=progress id=progress>
             <div class=progress-bar id=progress-bar></div>
         </div>
         <div class=time id=time>0:00 / 0:00</div>
     </div>
-    <audio id=audio loop autoplay muted preload="auto" playsinline>
+    <audio id="audio" loop preload="metadata" playsinline>
         <source src="./cancion_gusta_pucca.mp4" type="audio/mp4">
     </audio>
     <script src=https://cdn.jsdelivr.net/npm/three@0.148.0/build/three.min.js></script>
@@ -226,54 +255,208 @@
             }
         }
     </style>
-    <script>
-        (() => {
-            const music = document.getElementById('audio');
-            const hint = document.getElementById('sound-hint');
-            let soundUnlocked = false;
-            async function attemptAutoplay() {
-                try {
-                    music.muted = false;
-                    await music.play();
-                    soundUnlocked = true;
-                    hint.hidden = true;
-                } catch {
-                    music.muted = true;
-                    try { await music.play(); } catch { /* The file or browser may block playback. */ }
-                    hint.hidden = false;
-                }
-            }
-            attemptAutoplay();
-            function unlockSound() {
-                if (soundUnlocked) return;
-                music.muted = false;
-                music.play().then(() => {
-                    soundUnlocked = true;
-                    hint.hidden = true;
-                }).catch(() => {
-                    hint.textContent = 'Tu navegador bloqueó el audio automático';
-                });
-            }
-            document.addEventListener('pointerdown', unlockSound);
-            document.addEventListener('keydown', unlockSound);
 
-            document.addEventListener('pointerdown', (event) => {
-                const amount = 5;
-                for (let i = 0; i < amount; i++) {
-                    const heart = document.createElement('span');
-                    heart.className = 'tap-heart';
-                    heart.textContent = i % 2 ? '♥' : '♡';
-                    heart.style.left = `${event.clientX + (Math.random() - .5) * 36}px`;
-                    heart.style.top = `${event.clientY + (Math.random() - .5) * 18}px`;
-                    heart.style.setProperty('--dx', `${(Math.random() - .5) * 90}px`);
-                    heart.style.setProperty('--turn', `${(Math.random() - .5) * 55}deg`);
-                    heart.style.setProperty('--size', `${15 + Math.random() * 16}px`);
-                    document.body.appendChild(heart);
-                    setTimeout(() => heart.remove(), 1200);
-                }
-            });
-        })();
+    <style>
+      :root { color-scheme: dark; --pink:#ff91bd; --lav:#bba7ff; --cyan:#56d8e8; }
+      body,html { overflow:hidden; font-family:Arial,sans-serif; }
+      #c { position:fixed; inset:0; z-index:0; touch-action:pan-y; }
+      .experience { position:fixed; z-index:5; inset:0; display:grid; place-items:center; overflow:auto; padding:24px 18px 104px; box-sizing:border-box; pointer-events:none; }
+      .countdown-panel,.birthday-panel { pointer-events:auto; width:min(720px,100%); box-sizing:border-box; padding:clamp(22px,5vw,42px); border:1px solid rgba(187,167,255,.55); border-radius:28px; text-align:center; color:#fff; background:rgba(12,10,35,.78); backdrop-filter:blur(14px); box-shadow:0 0 35px rgba(167,139,250,.28),inset 0 0 30px rgba(86,216,232,.08); }
+      .eyebrow { color:#c9baff; letter-spacing:.12em; text-transform:uppercase; font-size:clamp(10px,2.4vw,13px); }
+      h1 { margin:12px 0; font-size:clamp(28px,6vw,48px); line-height:1.12; text-shadow:0 0 20px rgba(255,145,189,.55); }
+      .curiosity,.birthday-subtitle { color:#e9e2ff; font-size:clamp(14px,3vw,18px); }
+      .countdown { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:26px 0 18px; }
+      .countdown div { padding:14px 5px; border-radius:16px; background:rgba(167,139,250,.15); border:1px solid rgba(187,167,255,.3); }
+      .countdown strong { display:block; font-size:clamp(28px,7vw,48px); color:#fff; text-shadow:0 0 14px #a78bfa; font-variant-numeric:tabular-nums; }
+      .countdown span { display:block; margin-top:4px; color:#c8c0e4; font-size:12px; }
+      .chapter-label { color:#aeeef2; font-weight:bold; }
+      .chapter { min-height:58px; display:grid; place-items:center; padding:12px 16px; border-radius:16px; background:rgba(86,216,232,.09); color:#fff; line-height:1.5; }
+      .locked-note { font-size:13px; color:#d7c9f3; margin-bottom:0; }
+      .gift-button,.music-button { border:0; border-radius:999px; padding:15px 26px; color:#201432; font-weight:bold; font-size:17px; background:linear-gradient(110deg,#ff91bd,#c9baff,#8fe7ed); cursor:pointer; box-shadow:0 0 22px rgba(255,145,189,.4); }
+      .gift-button { margin-top:18px; }
+      .gift-button:hover,.music-button:hover { transform:translateY(-1px); filter:brightness(1.08); }
+      .letter { margin-top:24px; padding:22px; text-align:left; border-radius:20px; background:rgba(255,255,255,.07); border:1px solid rgba(255,145,189,.3); line-height:1.7; }
+      .letter h2 { text-align:center; color:#ffc3da; }
+      .letter-copy { white-space:pre-line; }
+      .photo-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin:20px 0; }
+      .photo-gallery img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:16px; box-shadow:0 0 16px rgba(167,139,250,.35); }
+      .music-button { display:block; margin:15px auto 0; font-size:15px; padding:13px 20px; }
+      .music-status { text-align:center; font-size:13px; color:#d6ccef; }
+      .player { z-index:10; box-sizing:border-box; }
+            .progress { touch-action:none; }
+      [hidden] { display:none !important; }
+      .celebration { position:fixed; z-index:20; pointer-events:none; left:var(--x); top:var(--y); font-size:var(--size); animation:celebrate 2.3s ease-out forwards; }
+      .birthday-panel { color:#392b45; background:linear-gradient(145deg,#fff9f1,#ffeaf3 58%,#f0eaff); border:2px solid rgba(255,255,255,.82); box-shadow:0 0 45px rgba(255,145,189,.42),0 18px 60px rgba(7,5,25,.45); position:relative; overflow:hidden; }
+      .birthday-panel::before { content:""; position:absolute; inset:12px; border:1px dashed rgba(169,111,145,.38); border-radius:20px; pointer-events:none; }
+      .birthday-panel > * { position:relative; }
+      .birthday-panel .eyebrow { color:#a15c88; }
+      .birthday-panel h1 { color:#8f4d8b; text-shadow:0 2px 0 #fff,0 0 18px rgba(255,145,189,.45); }
+      .birthday-panel .birthday-subtitle { color:#624d6b; }
+      .letter { margin-top:24px; padding:clamp(20px,4vw,34px); color:#47384c; text-align:left; border-radius:18px; background:rgba(255,255,255,.8); border:1px solid rgba(174,112,153,.34); box-shadow:0 10px 28px rgba(116,68,112,.12); line-height:1.8; }
+      .letter h2 { color:#975981; font-family:Georgia,serif; font-size:clamp(22px,4vw,30px); }
+      .letter-copy { color:#47384c; font-family:Georgia,serif; font-size:clamp(16px,2.7vw,19px); }
+      .music-status { color:#8b5d86; font-weight:600; text-align:center; }
+      .gift-button { position:relative; z-index:1; background:linear-gradient(110deg,#ff80b5,#f8b4d0,#b9a7ff); color:#3b2444; box-shadow:0 0 24px rgba(255,105,170,.52),0 0 55px rgba(167,139,250,.25); }
+      .celebration { text-shadow:0 0 12px currentColor,0 0 28px rgba(255,255,255,.7); animation:celebrate 2.8s cubic-bezier(.12,.65,.25,1) forwards; }
+      @keyframes celebrate { 0% { opacity:0; transform:translate(0,0) scale(.2) rotate(0deg); } 12% { opacity:1; } 100% { opacity:0; transform:translate(var(--dx),-78vh) scale(1.4) rotate(720deg); } }
+      @media(max-width:520px) { .experience { padding:16px 12px 100px; } .countdown { gap:6px; margin:20px 0 14px; } .countdown div { padding:11px 2px; } .countdown span { font-size:10px; } .countdown-panel,.birthday-panel { border-radius:22px; } .letter { padding:16px; } }
+      @media(max-height:650px) { .experience { align-items:start; } }      /* En móviles, la pantalla se desplaza como una página y no encoge la carta. */
+      @media (max-width: 640px) {
+        .experience {
+          display: block;
+          height: 100vh;
+          height: 100dvh;
+          overflow-x: hidden;
+          overflow-y: auto;
+          overscroll-behavior-y: contain;
+          -webkit-overflow-scrolling: touch;
+          padding: calc(12px + env(safe-area-inset-top)) 12px calc(120px + env(safe-area-inset-bottom));
+        }
+        .countdown-panel, .birthday-panel { width: 100%; margin: 0 auto; }
+        .birthday-panel { padding: 24px 18px; }
+        .letter { margin-top: 16px; padding: 18px 16px; }
+        .letter-copy { overflow-wrap: anywhere; }
+        .gift-button { max-width: 100%; white-space: normal; line-height: 1.25; }
+        .player { bottom: calc(8px + env(safe-area-inset-bottom)); }
+      }
+      @media (max-width: 640px) and (max-height: 620px) {
+        .experience { padding-top: calc(8px + env(safe-area-inset-top)); }
+        .birthday-panel { padding: 18px 14px; }
+        .letter { margin-top: 12px; padding: 14px 12px; }
+      }
+    </style>
+    <script>
+      // AJUSTES PERSONALES: cambia el año y el nombre aquí.
+      const BIRTHDAY_YEAR = 2026;
+      const BIRTHDAY_NAME = "Mi preciosa Helen ❤️❤️";
+      const BIRTHDAY_MONTH = 10; // noviembre (enero = 0)
+      const BIRTHDAY_DAY = 30;
+      const CHAPTERS = [
+        "Pista: hay una sorpresa guardada para alguien que ilumina mis días. ✨",
+        "Recuerdo: Tu rico aroma a quesillos mi vida. 💫",
+        "Una razón: me encanta la forma en que tu sonrisa cambia mi día. 💗",
+        "Pista: Miau Miau Miua. ❤️",
+        "Recuerdo: Como olvidar cuando ni nos podiamos hablar jsjs. 🌙",
+        "Una razón: contigo hasta los días comunes se sienten mágicos. 🪐",
+        "Ya casi, mi amor… . 💝"
+      ];
+      const ROMANTIC_IMAGES = [
+        "https://i.postimg.cc/xThBvr93/097645c888f4638dd3d13431019f1765.jpg",
+        "https://i.postimg.cc/3JVzXM3C/304bff8269c7e1b909e0dac1708f1fcb.jpg",
+        "https://i.postimg.cc/QxwvQLjq/d2d684143c0e1c4bbec277d0ddaeaf4c.jpg"
+      ];
+      const birthdayAt = () => new Date(BIRTHDAY_YEAR, BIRTHDAY_MONTH, BIRTHDAY_DAY, 0, 0, 0, 0);
+      const countdownPanel = document.getElementById('countdown-panel');
+      const birthdayPanel = document.getElementById('birthday-panel');
+      const chapterEl = document.getElementById('chapter');
+      const chapterLabel = document.getElementById('chapter-label');
+      let opened = false;
+      function updateBirthdayExperience() {
+        const now = new Date();
+        const remaining = birthdayAt().getTime() - now.getTime();
+        if (remaining <= 0) {
+          countdownPanel.hidden = true;
+          birthdayPanel.hidden = false;
+          document.getElementById('birthday-title').textContent = `¡Feliz cumpleaños, ${BIRTHDAY_NAME}!`;
+          return;
+        }
+        countdownPanel.hidden = false;
+        birthdayPanel.hidden = true;
+        const totalSeconds = Math.floor(remaining / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = String(Math.floor(totalSeconds % 86400 / 3600)).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(Math.floor(totalSeconds % 3600 / 60)).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(totalSeconds % 60).padStart(2, '0');
+        const chapterIndex = Math.min(CHAPTERS.length - 1, Math.max(0, CHAPTERS.length - 1 - days));
+        chapterLabel.textContent = `Capítulo ${chapterIndex + 1} de ${CHAPTERS.length}`;
+        chapterEl.textContent = CHAPTERS[chapterIndex];
+      }
+      updateBirthdayExperience();
+      setInterval(updateBirthdayExperience, 250);
+      const birthdayAudio = document.getElementById('audio');
+      const musicStatus = document.getElementById('music-status');
+      const hint = document.getElementById('sound-hint');
+      let musicStarted = false;
+      function startMusicOnFirstTouch() {
+        if (musicStarted) return;
+        birthdayAudio.play().then(() => {
+          musicStarted = true;
+          hint.textContent = '💗';
+          musicStatus.textContent = 'Nuestra canción suena para ti 🎶';
+        }).catch(() => {
+          hint.textContent = 'No se pudo cargar la canción';
+          musicStatus.textContent = 'Revisa que el archivo de audio esté junto al HTML.';
+        });
+      }
+      document.addEventListener('pointerdown', startMusicOnFirstTouch);
+      birthdayAudio.addEventListener('timeupdate', () => {
+        const pct = birthdayAudio.duration ? birthdayAudio.currentTime / birthdayAudio.duration * 100 : 0;
+        document.getElementById('progress-bar').style.width = `${pct}%`;
+        const fmt = value => Number.isFinite(value) ? `${Math.floor(value / 60)}:${String(Math.floor(value % 60)).padStart(2,'0')}` : '0:00';
+        document.getElementById('time').textContent = `${fmt(birthdayAudio.currentTime)} / ${fmt(birthdayAudio.duration)}`;
+      });
+      document.getElementById('progress').addEventListener('click', event => {
+        if (!Number.isFinite(birthdayAudio.duration)) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        birthdayAudio.currentTime = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)) * birthdayAudio.duration;
+      });
+      document.getElementById('gift-button').addEventListener('click', () => {
+        if (new Date() < birthdayAt()) return;
+        if (opened) return;
+        opened = true;
+        const songStart = birthdayAudio.paused ? birthdayAudio.play() : Promise.resolve();
+        document.getElementById('letter').hidden = false;
+        document.getElementById('gift-button').hidden = true;
+        const gallery = document.getElementById('photo-gallery');
+        ROMANTIC_IMAGES.forEach((url, index) => {
+          const img = document.createElement('img');
+          img.src = url;
+          img.alt = `Recuerdo romántico ${index + 1}`;
+          img.loading = 'lazy';
+          img.onerror = () => { img.alt = `No se pudo cargar la foto ${index + 1}; reemplaza la dirección en ROMANTIC_IMAGES por un archivo local.`; img.style.display = 'none'; };
+          gallery.appendChild(img);
+        });
+        for (let i = 0; i < 115; i++) {
+          const bit = document.createElement('span');
+          bit.className = 'celebration';
+          bit.textContent = ['✦','♥','✨','💖','✧','🎉','🌟'][i % 7];
+          bit.style.color = ['#ff5d9e','#a78bfa','#56d8e8','#ffd166','#fff'][i % 5];
+          bit.style.setProperty('--x', `${Math.random() * 100}vw`);
+          bit.style.setProperty('--y', `${55 + Math.random() * 45}vh`);
+          bit.style.setProperty('--dx', `${(Math.random() - .5) * 35}vw`);
+          bit.style.setProperty('--size', `${14 + Math.random() * 48}px`);
+          bit.style.animationDelay = `${Math.random() * .8}s`;
+          document.body.appendChild(bit);
+          setTimeout(() => bit.remove(), 3300);
+        }
+        musicStatus.textContent = "¡Que comience nuestra celebración! 💖";
+        songStart.then(() => {
+          hint.textContent = "Tu canción está sonando mi vida 💗";
+          musicStatus.textContent = "Te amo mucho mi vida 🎶";
+        }).catch(() => {
+          musicStatus.textContent = "¡La fiesta empezó! 🎵.";
+        });
+      });
+      document.addEventListener('pointerdown', event => {
+        for (let i = 0; i < 5; i++) {
+          const heart = document.createElement('span');
+          heart.className = 'tap-heart'; heart.textContent = i % 2 ? '♥' : '♡';
+          heart.style.left = `${event.clientX + (Math.random() - .5) * 36}px`;
+          heart.style.top = `${event.clientY + (Math.random() - .5) * 18}px`;
+          heart.style.setProperty('--dx', `${(Math.random() - .5) * 90}px`);
+          heart.style.setProperty('--turn', `${(Math.random() - .5) * 55}deg`);
+          heart.style.setProperty('--size', `${15 + Math.random() * 16}px`);
+          document.body.appendChild(heart); setTimeout(() => heart.remove(), 1200);
+        }
+      });
     </script>
 </body>
 
 </html>
+
+
+
+
+
+
